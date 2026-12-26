@@ -1,0 +1,14 @@
+using sysbus
+$repl=@/home/monika_m_v/renode_portable/platforms/cpus/stm32f4.repl
+$bms_elf=@/mnt/c/STM32_Workspace/bms_ecu/Debug/bms_ecu.elf
+$vcu_elf=@/mnt/c/STM32_Workspace/vcu_ecu/Debug/vcu_ecu.elf
+emulation CreateCANHub "canHub"
+mach create "bms"
+machine LoadPlatformDescription $repl
+sysbus LoadELF $bms_elf
+connector Connect sysbus.can1 canHub
+mach create "vcu"
+ machine LoadPlatformDescription $repl
+sysbus LoadELF $vcu_elf
+ connector Connect sysbus.can1 canHub
+start
