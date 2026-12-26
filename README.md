@@ -114,13 +114,11 @@ Renode provides a virtual embedded environment containing two STM32 ECU nodes co
 
 ### Simulation Evidence
 
-**Renode Monitor Output**
+**Renode Monitor Output and GDB SRAM Verification**
 
-![Renode Monitor](docs/renode_monitor.png)
+![Renode Monitor](renode.png)
 
-**GDB SRAM Verification**
 
-![GDB Verification](docs/gdb_verification.png)
 
 ---
 
